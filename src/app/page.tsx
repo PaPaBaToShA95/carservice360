@@ -1,103 +1,139 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
+import { CheckCircle2, Wrench, Clock, Star, Shield, MapPin } from "lucide-react"
+import Link from "next/link"
+import { Logo } from "@/components/Logo"
+
+export default function HomePage() {
+  const services = [
+    {
+      icon: <Wrench className="w-8 h-8 text-primary" />,
+      title: "Ремонт будь-якої складності",
+      text: "Від дрібних поломок до капітального ремонту двигуна — ми повернемо вашому авто ідеальний стан.",
+    },
+    {
+      icon: <Clock className="w-8 h-8 text-primary" />,
+      title: "Швидка діагностика",
+      text: "Комп’ютерна діагностика всіх систем авто за 15 хвилин. Без черг і з поясненням результатів.",
+    },
+    {
+      icon: <Shield className="w-8 h-8 text-primary" />,
+      title: "Гарантія на роботи",
+      text: "Ми впевнені у своїй якості — тому надаємо гарантію на всі види робіт та встановлені деталі.",
+    },
+  ]
+
+  const advantages = [
+    "Досвідчені майстри з сертифікацією",
+    "Сучасне обладнання для будь-яких авто",
+    "Чесна діагностика без нав’язаних послуг",
+    "Прозорі ціни та швидке обслуговування",
+  ]
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="text-center space-y-16 py-12">
+      {/* HERO */}
+      <section className="space-y-8 px-4">
+        <div className="flex justify-center">
+          <Logo />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+
+        <h1 className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+          Car Service 360 — сервіс, який піклується про ваше авто
+        </h1>
+
+        <p className="text-lg text-[#FFD700cc] max-w-3xl mx-auto">
+          Комплексне обслуговування автомобілів будь-яких марок. Ми поєднали технології, досвід і чесність, щоб ваш автомобіль завжди був у відмінному стані.
+        </p>
+
+        <div className="flex justify-center gap-4 flex-wrap mt-4">
+          <Link href="/services">
+            <Button className="bg-primary text-black hover:bg-[#FFD700cc] transition">
+              Наші послуги
+            </Button>
+          </Link>
+          <Link href="/directions">
+            <Button variant="outline" className="border-primary text-primary hover:bg-[#FFD70022]">
+              Як нас знайти
+            </Button>
+          </Link>
+        </div>
+      </section>
+
+      <Separator className="bg-[#FFD70033] w-3/4 mx-auto" />
+
+      {/* SERVICES */}
+      <section className="px-4">
+        <h2 className="text-3xl font-semibold text-primary mb-8">Наші основні послуги</h2>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {services.map((service) => (
+            <Card
+              key={service.title}
+              className="bg-black border border-[#FFD70033] shadow-[0_0_20px_rgba(255,215,0,0.1)] hover:shadow-[0_0_25px_rgba(255,215,0,0.25)] transition"
+            >
+              <CardHeader>
+                <div className="flex justify-center mb-3">{service.icon}</div>
+                <CardTitle className="text-xl text-primary">{service.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-[#FFD700aa]">{service.text}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* ADVANTAGES */}
+      <section className=" py-12 px-4 border-t border-[#FFD70022]">
+        <h2 className="text-3xl font-semibold text-primary mb-8">
+          Чому саме Car Service 360?
+        </h2>
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
+          {advantages.map((adv) => (
+            <div key={adv} className="flex items-start gap-3">
+              <CheckCircle2 className="text-primary w-6 h-6 mt-1" />
+              <p className="text-[#FFD700bb] text-base">{adv}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CALL TO ACTION */}
+      <section className="text-center px-4 space-y-6">
+        <Star className="mx-auto text-primary w-10 h-10" />
+        <h2 className="text-3xl font-semibold text-primary">
+          Готові довірити авто професіоналам?
+        </h2>
+        <p className="text-[#FFD700bb] max-w-xl mx-auto">
+          Запишіться на діагностику або отримайте безкоштовну консультацію прямо зараз.
+          Ми працюємо для вашого спокою — 7 днів на тиждень.
+        </p>
+
+        <div className="flex justify-center gap-4">
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href="tel:+380970996787">
+              <Button className="bg-primary text-black hover:bg-[#FFD700cc] w-full">
+                +380970996787
+              </Button>
+            </a>
+
+            <a href="tel:+380957423920">
+              <Button variant="outline" className="border-primary text-primary hover:bg-[#FFD70022] w-full">
+                +380957423920
+              </Button>
+            </a>
+          </div>
+        </div>
+
+        <div className="flex justify-center items-center gap-2 mt-4 text-[#FFD70099]">
+          <MapPin className="w-4 h-4" />
+          <span>м. Дніпро, вул. Автосервісна 12</span>
+        </div>
+      </section>
+    </main>
+  )
 }

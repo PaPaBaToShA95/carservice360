@@ -1,0 +1,19 @@
+.glowRing {
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: linear-gradient(120deg, transparent, gold, transparent);
+    background-size: 200% 200%;
+    animation: spinGlow 2s linear infinite;
+    mask-composite: exclude;
+    -webkit-mask-composite: destination-out;
+}
+
+@keyframes spinGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
