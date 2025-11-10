@@ -10,7 +10,7 @@ export function NavMenu() {
 
     const links = [
         { href: "/", label: "Головна" },
-        { href: "/reviews", label: "Відгуки" },
+        { href: "/reviews", label: "Послуги та ціни" },
         { href: "/directions", label: "Як доїхати" },
         { href: "/contact", label: "Контакти" },
     ]

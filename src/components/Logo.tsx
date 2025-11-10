@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import "./logo.css" // підключимо CSS окремо для надійності
+import "./logo.css"
 
 export function Logo() {
     return (

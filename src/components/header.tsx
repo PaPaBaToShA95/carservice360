@@ -10,7 +10,7 @@ export function Header() {
 
     const links = [
         { href: "/", label: "Головна" },
-        { href: "/reviews", label: "Відгуки" },
+        { href: "/price", label: "Послуги та ціни" },
         { href: "/directions", label: "Як доїхати" },
         { href: "/contact", label: "Контакти" },
     ]
