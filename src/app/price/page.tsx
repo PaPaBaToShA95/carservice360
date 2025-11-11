@@ -1,13 +1,42 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { useState, FormEvent, ChangeEvent } from "react"
+
+interface FormData {
+    name: string
+    phone: string
+    date: string
+    reason: string
+    model: string
+}
+
+interface Errors {
+    name?: string
+    phone?: string
+    date?: string
+    reason?: string
+    model?: string
+}
 
 export default function Services() {
+    const [open, setOpen] = useState(false)
+    const [form, setForm] = useState<FormData>({
+        name: "",
+        phone: "+380",
+        reason: "",
+        model: "",
+        date: "",
+    })
+    const [errors, setErrors] = useState<Errors>({})
+    const [submitted, setSubmitted] = useState(false)
+    const [status, setStatus] = useState("")
+
     const services = [
         {
             category: "Двигун", list: [
                 { name: "Заміна моторної оливи та фільтра", price: "від 800 грн" },
-                { name: "Діагностика двигуна (комп’ютерна)", price: "від 600 грн" },
+                { name: "Діагностика двигуна (комп'ютерна)", price: "від 600 грн" },
                 { name: "Заміна ременя ГРМ", price: "від 2500 грн" },
                 { name: "Очищення дросельної заслінки", price: "від 700 грн" },
                 { name: "Ремонт або заміна помпи", price: "від 1200 грн" },
@@ -39,13 +68,6 @@ export default function Services() {
             ]
         },
         {
-            category: "Кондиціонер", list: [
-                { name: "Заправка фреоном", price: "від 700 грн" },
-                { name: "Очищення системи кондиціонування", price: "від 500 грн" },
-                { name: "Заміна радіатора кондиціонера", price: "від 1200 грн" },
-            ]
-        },
-        {
             category: "Інше", list: [
                 { name: "Повна діагностика авто перед покупкою", price: "від 1000 грн" },
                 { name: "Заміна свічок запалювання", price: "від 400 грн" },
@@ -55,6 +77,84 @@ export default function Services() {
             ]
         },
     ]
+
+    const validateForm = (): Errors => {
+        const newErrors: Errors = {}
+
+        // Ім'я
+        const nameRegex = /^[a-zA-Zа-яА-ЯёЁЇїІіЄєҐґ\s'-]+$/
+        if (!form.name.trim()) newErrors.name = "Вкажіть ім'я"
+        else if (form.name.length < 2) newErrors.name = "Занадто коротке ім'я"
+        else if (!nameRegex.test(form.name)) newErrors.name = "Ім'я має містити лише літери"
+
+        // Телефон
+        const phoneRegex = /^\+380\d{9}$/
+        if (!form.phone.trim()) newErrors.phone = "Вкажіть номер телефону"
+        else if (!phoneRegex.test(form.phone))
+            newErrors.phone = "Номер має бути у форматі +380XXXXXXXXX"
+
+        // Причина
+        if (!form.reason.trim()) newErrors.reason = "Вкажіть що вас турбує"
+
+        // Модель
+        if (!form.model.trim()) newErrors.model = "Вкажіть марку та модель авто"
+
+        // Дата
+        if (!form.date.trim()) newErrors.date = "Оберіть дату та час"
+
+        return newErrors
+    }
+
+    const handlePhoneChange = (e: ChangeEvent<HTMLInputElement>) => {
+        let value = e.target.value
+        // Залишаємо лише цифри після +380
+        value = value.replace(/[^\d+]/g, "")
+        if (!value.startsWith("+380")) value = "+380"
+        if (value.length > 13) value = value.slice(0, 13)
+        setForm({ ...form, phone: value })
+    }
+
+    const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
+        let value = e.target.value
+        // Лише літери, пробіли та дефіси
+        value = value.replace(/[^a-zA-Zа-яА-ЯёЁЇїІіЄєҐґ\s'-]/g, "")
+        setForm({ ...form, name: value })
+    }
+
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        const validationErrors = validateForm()
+        setErrors(validationErrors)
+
+        if (Object.keys(validationErrors).length === 0) {
+            setSubmitted(true)
+            setStatus("Надсилання...")
+
+            try {
+                const res = await fetch("/api/send-message", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(form),
+                })
+                const data = await res.json()
+                if (data.ok) {
+                    setStatus("✅ Повідомлення надіслано!")
+                    setForm({ name: "", phone: "+380", reason: "", model: "", date: "" })
+                    setTimeout(() => {
+                        setOpen(false)
+                        setSubmitted(false)
+                        setStatus("")
+                    }, 1500)
+                } else {
+                    setStatus("❌ Помилка при надсиланні")
+                    setSubmitted(false)
+                }
+            } catch {
+                setStatus("⚠️ Сервер недоступний")
+                setSubmitted(false)
+            }
+        }
+    }
 
     return (
         <section className="min-h-screen text-white py-20 px-6">
@@ -113,15 +213,131 @@ export default function Services() {
                     className="text-center mt-16"
                 >
                     <p className="text-gray-400 text-sm md:text-base mb-6">
-                        * Ціни вказані орієнтовно та можуть змінюватися в залежності від моделі авто, складності робіт і вартості запчастин.
+                        * Ціни вказані орієнтовно та можуть змінюватися залежно від моделі авто, складності робіт і вартості запчастин.
                     </p>
-                    <a
-                        href="/contact"
+                    <button
+                        onClick={() => setOpen(true)}
                         className="inline-block bg-yellow-500 hover:bg-yellow-400 text-black font-semibold px-8 py-4 rounded-xl shadow-md transition-all"
                     >
-                        Записатися на сервіс
-                    </a>
+                        Запис на сервіс
+                    </button>
                 </motion.div>
+
+                {open && (
+                    <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="bg-neutral-900 rounded-2xl p-6 w-full max-w-md shadow-xl relative"
+                        >
+                            <button
+                                onClick={() => setOpen(false)}
+                                className="absolute top-3 right-4 text-gray-400 hover:text-white text-2xl"
+                            >
+                                ×
+                            </button>
+                            <h3 className="text-xl font-bold mb-6 text-yellow-400">
+                                Залишити заявку
+                            </h3>
+
+                            <form onSubmit={handleSubmit} className="space-y-4">
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-neutral-300">
+                                        Ваше ім`я *
+                                    </label>
+                                    <input
+                                        className={`w-full p-3 rounded-lg bg-neutral-800 border ${errors.name ? "border-red-500" : "border-neutral-700"
+                                            } text-white focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all`}
+                                        value={form.name}
+                                        onChange={handleNameChange}
+                                        required
+                                    />
+                                    {errors.name && (
+                                        <p className="text-red-500 text-sm">{errors.name}</p>
+                                    )}
+                                </div>
+
+                                {/* ТЕЛЕФОН */}
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-neutral-300">
+                                        Номер телефону *
+                                    </label>
+                                    <input
+                                        className={`w-full p-3 rounded-lg bg-neutral-800 border ${errors.phone ? "border-red-500" : "border-neutral-700"
+                                            } text-white focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all`}
+                                        value={form.phone}
+                                        onChange={handlePhoneChange}
+                                        required
+                                    />
+                                    <p className="text-xs text-neutral-400">
+                                        Формат: +380XXXXXXXXX
+                                    </p>
+                                    {errors.phone && (
+                                        <p className="text-red-500 text-sm">{errors.phone}</p>
+                                    )}
+                                </div>
+
+                                {/* ПОСЛУГА */}
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-neutral-300">
+                                        Що вас турбує? *
+                                    </label>
+                                    <input
+                                        className="w-full p-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all"
+                                        value={form.reason}
+                                        onChange={(e) => setForm({ ...form, reason: e.target.value })}
+                                        placeholder="Опишіть, яку послугу ви бажаєте"
+                                    />
+                                </div>
+                                {/* МОДЕЛЬ АВТО */}
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-neutral-300">
+                                        Марка та модель авто *
+                                    </label>
+                                    <input
+                                        className="w-full p-3 rounded-lg bg-neutral-800 border border-neutral-700 text-white focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all"
+                                        value={form.model}
+                                        onChange={(e) => setForm({ ...form, model: e.target.value })}
+                                        placeholder="Вкажіть марку та модель вашого авто"
+                                    />
+                                </div>
+                                {/* ДАТА */}
+                                <div className="space-y-2">
+                                    <label className="block text-sm font-medium text-neutral-300">
+                                        Дата та час *
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="datetime-local"
+                                            className={`w-full p-3 rounded-lg bg-neutral-800 border ${errors.date ? "border-red-500" : "border-neutral-700"
+                                                } text-white focus:outline-none focus:ring-2 focus:ring-yellow-500 transition-all text-sm md:text-base appearance-none [color-scheme:dark]`}
+                                            value={form.date}
+                                            onChange={(e) => setForm({ ...form, date: e.target.value })}
+                                            required
+                                        />
+                                    </div>
+                                    {errors.date && (
+                                        <p className="text-red-500 text-sm">{errors.date}</p>
+                                    )}
+                                </div>
+
+                                {/* КНОПКА */}
+                                <button
+                                    type="submit"
+                                    disabled={submitted}
+                                    className={`w-full font-semibold py-3 rounded-lg transition mt-4 ${submitted
+                                        ? "bg-neutral-700 text-neutral-400 cursor-not-allowed"
+                                        : "bg-yellow-500 hover:bg-yellow-400 text-black"
+                                        }`}
+                                >
+                                    {submitted ? "Надсилається..." : "Надіслати"}
+                                </button>
+                            </form>
+
+                            <p className="text-center text-sm text-gray-400 mt-3">{status}</p>
+                        </motion.div>
+                    </div>
+                )}
             </div>
         </section>
     )

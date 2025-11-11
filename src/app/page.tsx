@@ -15,6 +15,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
+
 // Мокові відгуки з правильним гендерним розподілом аватарів
 const mockReviews = [
   {
@@ -197,7 +198,7 @@ export default function HomePage() {
           Комплексне обслуговування автомобілів будь-яких марок. Ми поєднали технології, досвід і чесність, щоб ваш автомобіль завжди був у відмінному стані.
         </p>
         <div className="flex justify-center gap-4 flex-wrap mt-4">
-          <Link href="/services">
+          <Link href="/price">
             <Button className="bg-primary text-black hover:bg-[#FFD700cc] transition">Наші послуги</Button>
           </Link>
           <Link href="/directions">
