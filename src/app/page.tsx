@@ -1,6 +1,5 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
@@ -244,8 +243,7 @@ export default function HomePage() {
                   <Card className="bg-[#111] border border-[#FFD70033] shadow-[0_0_20px_rgba(255,215,0,0.15)] p-4 h-full">
                     <div className="flex flex-col items-center text-center space-y-3">
                       {/* Аватар клієнта */}
-                      <img
-                        src={review.avatar}
+                      <img src={review.avatar}
                         alt={review.name}
                         className="w-12 h-12 rounded-full border border-[#FFD70066] object-cover"
                       />
@@ -327,7 +325,7 @@ export default function HomePage() {
         <div className="flex flex-col items-center">
           <div className="flex justify-center items-center gap-2 text-[#FFD70099]">
             <MapPin className="w-4 h-4" />
-            <span>м. Дніпро, вул. Автосервісна 12</span>
+            <span>м. Дніпро, вул. Академіка Корольова 26</span>
           </div>
           <button
             onClick={() => {
