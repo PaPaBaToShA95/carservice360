@@ -21,7 +21,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="text-4xl font-bold text-center text-white"
+                className="text-4xl font-bold text-center text-yellow-300 mb-4"
             >
                 Контакти CarService360
             </motion.h1>
@@ -139,7 +139,7 @@ export default function ContactPage() {
                                 </button>
                             </div>
                             <p className="mt-4 text-sm text-neutral-500 flex justify-center text-center">
-                                Детальна мапа — на сторінці “Локація”
+                                Детальна мапа — на сторінці “Як доїхати”
                             </p>
                         </CardContent>
                     </Card>
